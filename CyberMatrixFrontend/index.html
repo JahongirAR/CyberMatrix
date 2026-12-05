@@ -1,44 +1,293 @@
 <!doctype html>
 <html lang="uz">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="CyberMatrix — kiberxavfsizlikni o‘rganish va himoyaviy kuzatuv paneli.">
-  <title>CyberMatrix | Xavfsizlik paneli</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <aside class="sidebar">
-    <a class="brand" href="#overview" aria-label="CyberMatrix bosh sahifa"><span class="brand-mark">C</span><span>Cyber<span class="brand-light">Matrix</span></span></a>
-    <div class="workspace-label">ISH MAYDONI</div>
-    <nav aria-label="Asosiy menyu">
-      <a class="nav-link active" href="#overview"><span>▦</span> Umumiy ko‘rinish</a>
-      <a class="nav-link" href="#learning"><span>◈</span> O‘quv modullari</a>
-      <a class="nav-link" href="#incidents"><span>◎</span> Hodisalar</a>
-    </nav>
-    <div class="sidebar-bottom"><span class="status-dot"></span><span id="connection-label">API ulanmoqda...</span><span class="version">v0.1</span></div>
-  </aside>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ShifrLab — kriptografiya va raqamli xavfsizlikni interaktiv tarzda o‘rganing."
+    />
+    <meta name="theme-color" content="#f3f7fd" />
+    <title>ShifrLab — kriptografiya akademiyasi</title>
+    <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/ph/shield-check.svg?color=%232459df" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('shifrlab-theme') === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <link rel="stylesheet" href="./src/styles/academyStyles.css" />
+    <script type="module" src="./src/app/academyApp.js"></script>
+  </head>
+  <body data-page="home">
+    <header class="site-header wrap home-header">
+      <a class="brand" href="./index.html" aria-label="ShifrLab bosh sahifasi">
+        <span class="brand-mark" aria-hidden="true">
+          <i class="ph ph-shield-check brand-icon" aria-hidden="true"></i>
+        </span>
+        <span>SHIFR<span class="brand-light">LAB</span></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="To‘liq ekran menyuni ochish">
+        <i class="ph ph-list menu-toggle-icon" aria-hidden="true"></i>
+        <span>Menyu</span>
+      </button>
+      <nav class="main-nav home-main-nav" aria-label="Asosiy navigatsiya">
+        <a aria-current="page" href="./index.html">Bosh sahifa</a>
+        <a href="./algorithmLibrary.html">Akademiya</a>
+        <a href="./ctfRoom.html">CTF xona</a>
+      </nav>
+      <a class="header-link" href="./algorithmLibrary.html">Darslarni ko‘rish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="Ko‘rinish rejimi" aria-checked="false" title="Ko‘rinish rejimi: Kunduz">
+        <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"><i class="ph ph-sun theme-icon theme-icon-day"></i><i class="ph ph-moon theme-icon theme-icon-night"></i></span></span>
+        <span id="theme-label" data-theme-label>Kunduz</span>
+      </button>
+    </header>
 
-  <main class="main-content" id="overview">
-    <header class="topbar"><div><p class="eyebrow">HIMOYAVIY XAVFSIZLIK MARKAZI</p><h1>Umumiy ko‘rinish</h1></div><div class="user-chip"><span class="avatar">U</span><span>Foydalanuvchi</span></div></header>
-    <section class="welcome-card"><div><p class="eyebrow accent">CYBERMATRIX • XAVFSIZLIK PANELI</p><h2>Raqamli muhitni <span>himoyalang.</span></h2><p class="welcome-copy">Xavfsizlik bilimlarini oshiring va muhim ko‘rsatkichlarni bir joyda kuzating.</p><a class="button button-primary" href="#learning">O‘rganishni boshlash <span>→</span></a></div><div class="shield-art" aria-hidden="true"><div class="shield">✓</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div></section>
+    <div class="site-menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Asosiy menyu" hidden>
+      <div class="site-menu-header">
+        <a class="brand" href="./index.html" aria-label="ShifrLab bosh sahifasi">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="ph ph-shield-check brand-icon" aria-hidden="true"></i>
+          </span>
+          <span>SHIFR<span class="brand-light">LAB</span></span>
+        </a>
+        <button class="site-menu-close" id="menu-close" type="button" aria-label="Menyuni yopish">
+          <i class="ph ph-x" aria-hidden="true"></i>
+          <span>Yopish</span>
+        </button>
+      </div>
+      <p class="site-menu-kicker"><span class="live-dot"></span> SHIFRLASH AKADEMIYASI <span>·</span> O‘ZBEK TILIDA</p>
+      <nav class="main-nav site-menu-nav" aria-label="Asosiy navigatsiya">
+        <a aria-current="page" href="./index.html"><span class="menu-link-index">01</span>Bosh sahifa<i class="ph ph-arrow-up-right menu-link-arrow" aria-hidden="true"></i></a>
+        <details class="nav-dropdown">
+          <summary><span class="menu-link-index">02</span>Akademiya <i class="ph ph-caret-down dropdown-caret" aria-hidden="true"></i></summary>
+          <div class="nav-mega-menu">
+            <div class="nav-menu-intro">
+              <span class="nav-menu-kicker">SHIFRLASH AKADEMIYASI</span>
+              <strong>15 ta algoritm.<br />Har biri alohida dars.</strong>
+              <p>Nazariyani ko‘ring, keyin uni brauzerda sinab ko‘ring.</p>
+              <a href="./algorithmLibrary.html">Barcha darslar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="nav-menu-links">
+              <a href="./algorithmLibrary.html#klassik-shifrlar"><span class="nav-menu-number">01</span><span><b>Algoritmlar</b><small>15 ta interaktiv dars</small></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="./algorithmInterface/caesar.html"><span class="nav-menu-number">02</span><span><b>Caesar shifri</b><small>Almashtirishni birinchi bo‘lib o‘rganing</small></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+              <a href="./algorithmInterface/aesGcm.html"><span class="nav-menu-number">03</span><span><b>AES-GCM</b><small>Zamonaviy shifrlash laboratoriyasi</small></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </details>
+        <a href="./ctfRoom.html"><span class="menu-link-index">03</span>CTF xona<i class="ph ph-arrow-up-right menu-link-arrow" aria-hidden="true"></i></a>
+      </nav>
+      <div class="site-menu-footer">
+        <p>Har bir kuchli himoya <span>tushunishdan boshlanadi.</span></p>
+        <div class="site-menu-actions">
+          <button class="theme-toggle menu-theme-toggle" type="button" role="switch" aria-label="Ko‘rinish rejimi" aria-checked="false" title="Ko‘rinish rejimi: Kunduz">
+            <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"><i class="ph ph-sun theme-icon theme-icon-day"></i><i class="ph ph-moon theme-icon theme-icon-night"></i></span></span>
+            <span data-theme-label>Kunduz</span>
+          </button>
+          <a class="button button-primary" href="./algorithmLibrary.html">Darslarni ko‘rish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
 
-    <section class="metrics" aria-label="Xavfsizlik ko‘rsatkichlari">
-      <article class="metric-card"><div class="metric-top"><span class="metric-label">XAVFSIZLIK BAHOSI</span><span class="metric-icon cyan">◈</span></div><div class="metric-value"><span id="security-score">—</span><small>/ 100</small></div><div class="metric-foot"><span class="positive">● Barqaror</span><span>Umumiy holat</span></div></article>
-      <article class="metric-card"><div class="metric-top"><span class="metric-label">O‘QUV MODULLARI</span><span class="metric-icon violet">▤</span></div><div class="metric-value"><span id="module-count">—</span><small> ta</small></div><div class="metric-foot"><span>●</span><span>Mavjud modullar</span></div></article>
-      <article class="metric-card"><div class="metric-top"><span class="metric-label">OCHIQ HODISALAR</span><span class="metric-icon green">◎</span></div><div class="metric-value"><span id="incident-count">—</span><small> ta</small></div><div class="metric-foot"><span class="positive">● Yaxshi</span><span>Ko‘rib chiqilishi kerak</span></div></article>
-      <article class="metric-card"><div class="metric-top"><span class="metric-label">TA’LIM JARAYONI</span><span class="metric-icon orange">↗</span></div><div class="metric-value"><span id="training-progress">—</span><small>%</small></div><div class="progress-track"><span id="progress-bar"></span></div></article>
-    </section>
+    <main>
+      <section class="home-intro wrap" aria-labelledby="home-title">
+        <div class="home-intro-content">
+          <p class="home-eyebrow"><span class="live-dot"></span> KRIPTOGRAFIYA AKADEMIYASI <span class="eyebrow-divider"></span> O‘ZBEK TILIDA</p>
+          <h1 id="home-title">Sirlar qanday<br /><span class="home-title-accent">himoyalanadi?</span></h1>
+          <p class="home-intro-copy">Shifrlashni faqat o‘qib emas — uni sinab, natijasini tushunib o‘rganing.</p>
+          <div class="home-intro-actions">
+            <a class="button button-primary" href="./algorithmLibrary.html">Akademiyani boshlash <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="button button-quiet" href="./ctfRoom.html"><i class="ph ph-play play-icon" aria-hidden="true"></i> CTF xonasiga kirish</a>
+          </div>
+          <div class="hero-proof"><i class="ph ph-sparkle proof-stars" aria-hidden="true"></i><span>15 algoritm darsi</span><span class="proof-divider"></span><span>Hammasi brauzeringizda</span></div>
+        </div>
+      </section>
 
-    <section class="content-grid">
-      <div class="panel learning-panel" id="learning"><div class="section-heading"><div><p class="eyebrow">BILIM VA KO‘NIKMALAR</p><h2>O‘quv modullari</h2></div><span class="live-tag"><span class="status-dot"></span> O‘rganish uchun</span></div><div id="module-list" class="module-list"><div class="loading">Modullar yuklanmoqda...</div></div></div>
-      <div class="panel side-panel"><div class="section-heading"><div><p class="eyebrow">AMALIYOT</p><h2>Demo simulyatsiya</h2></div><span class="metric-icon cyan">⌁</span></div><p class="panel-copy">Xavfsizlik bo‘yicha namunaviy tavsiyalar oling. Bu demo hech qanday tarmoq yoki qurilmani tekshirmaydi.</p><button id="simulation-button" class="button button-outline" type="button">Simulyatsiyani ishga tushirish <span>→</span></button><div id="simulation-result" class="simulation-result" aria-live="polite"></div><div class="tip-box"><span class="tip-icon">✦</span><div><strong>Bugungi eslatma</strong><p>Har bir akkaunt uchun alohida, uzun parol ishlating va imkon bo‘lsa MFA’ni yoqing.</p></div></div></div>
-    </section>
+      <section class="walkthrough-section wrap" aria-labelledby="walkthrough-heading">
+        <div class="home-section-heading">
+          <div><p class="home-section-kicker">INTERAKTIV KRIPTOGRAFIYA LABI</p><h2 id="walkthrough-heading">Shifrni <span>o‘zingiz sinang.</span></h2></div>
+          <p>Toifani va algoritmni tanlang, matn kiriting, natijani shu oynaning o‘zida oling.</p>
+        </div>
+        <div class="walkthrough-lab" id="walkthrough-lab" data-paused="false" data-busy="false">
+          <header class="lab-titlebar">
+            <div class="lab-brand">
+              <span class="lab-brand-icon"><i class="ph ph-shield-check" aria-hidden="true"></i></span>
+              <span><span class="lab-brand-kicker">SHIFRLAB / WALKTHROUGH</span><strong>Kriptografiya laboratoriyasi</strong></span>
+            </div>
+            <div class="lab-steps" aria-label="Laboratoriya bosqichlari">
+              <span class="lab-step is-current" data-journey-step="1" aria-current="step"><b>1</b><span>Algoritmni tanlash</span></span>
+              <i class="lab-step-connector" aria-hidden="true"></i>
+              <span class="lab-step" data-journey-step="2"><b>2</b><span>Ma’lumot kiritish</span></span>
+              <i class="lab-step-connector" aria-hidden="true"></i>
+              <span class="lab-step" data-journey-step="3"><b>3</b><span>Natijani ko‘rish</span></span>
+            </div>
+            <span class="lab-local-badge"><i class="ph ph-circle" aria-hidden="true"></i> BRAUZERDA</span>
+          </header>
+          <aside class="algorithm-picker" aria-label="Shifrlash algoritmini tanlash">
+            <div class="picker-heading">
+              <div><p class="picker-kicker">ALGORITM ORBITASI</p><h3>Yo‘nalishni tanlang</h3></div>
+              <span class="orbit-state" data-orbit-state>AVTO AYLANISH</span>
+            </div>
+            <div class="cipher-orbits" aria-label="Algoritm toifalari va ro‘yxati">
+              <div class="cipher-orbit cipher-orbit-algorithms"><div class="cipher-orbit-track" data-algorithm-ring role="group" aria-label="Algoritmlar"></div></div>
+              <div class="cipher-orbit cipher-orbit-types"><div class="cipher-orbit-track" data-type-ring role="group" aria-label="Algoritm toifalari"></div></div>
+              <div class="orbit-center" aria-hidden="true"><i class="ph ph-fingerprint"></i><strong>SHIFR</strong><span>LAB</span></div>
+            </div>
+            <div class="picker-legend"><span><i class="legend-dot legend-type"></i> TOIFA</span><span><i class="legend-dot legend-algorithm"></i> ALGORITM</span></div>
+            <p class="picker-hint" data-picker-hint role="status" aria-live="polite">Halqalar aylanadi. Istalgan toifa yoki algoritmni tanlab, amaliyotni boshlang.</p>
+          </aside>
+          <div class="walkthrough-workbench" aria-label="Algoritm laboratoriyasi">
+            <div class="workbench-heading">
+              <div><p class="workbench-kicker"><span data-selected-type>KLASSIK</span><span> / BRAUZER LAB</span></p><h3 data-workbench-title>Caesar shifri</h3></div>
+              <span class="workbench-mark" data-workbench-mark>C₃</span>
+            </div>
+            <p class="workbench-description" data-workbench-description>Har bir A–Z harfi alifboda kalitdagi qadamlar sonicha siljiydi.</p>
+            <p class="workbench-formula" data-workbench-formula>C = (P + k) mod 26</p>
+            <form class="workbench-form" id="walkthrough-form" novalidate>
+              <section class="workbench-card workbench-input-card" aria-labelledby="input-card-title">
+                <div class="workbench-card-heading">
+                  <i class="ph ph-file-text" aria-hidden="true"></i>
+                  <h4 id="input-card-title">Kirish matni</h4>
+                  <span class="card-step">02</span>
+                </div>
+                <div class="workbench-input-group">
+                  <label class="workbench-label" for="walkthrough-input" data-input-label>MATN</label>
+                  <textarea class="workbench-input" id="walkthrough-input" rows="3" spellcheck="false">Salom, dunyo!</textarea>
+                </div>
+                <div class="workbench-parameters" data-workbench-parameters></div>
+                <div class="workbench-actions" data-workbench-actions></div>
+              </section>
+              <section class="workbench-card process-card" data-process-state="ready" aria-labelledby="process-card-title">
+                <div class="process-wave" aria-hidden="true"></div>
+                <div class="process-main">
+                  <span class="process-orbit"><i class="ph ph-lock-key" aria-hidden="true"></i></span>
+                  <h4 id="process-card-title" data-process-title>Jarayonni boshlang</h4>
+                  <p data-process-caption role="status" aria-live="polite">Tanlangan algoritm bilan matningiz shu brauzerda hisoblanadi.</p>
+                  <p class="process-algorithm">Joriy algoritm: <strong data-process-algorithm>Caesar</strong></p>
+                </div>
+                <div class="process-timeline" aria-label="Hisoblash holati">
+                  <span class="process-progress-line" aria-hidden="true"><i data-process-progress></i></span>
+                  <span class="process-step" data-process-step="1"><b></b><small>Tayyorlash</small></span>
+                  <span class="process-step" data-process-step="2"><b></b><small>Hisoblash</small></span>
+                  <span class="process-step" data-process-step="3"><b></b><small>Yakunlash</small></span>
+                  <span class="process-step" data-process-step="4"><b></b><small>Tayyor</small></span>
+                </div>
+              </section>
+              <section class="workbench-card workbench-result-card" aria-labelledby="result-card-title">
+                <div class="workbench-card-heading">
+                  <i class="ph ph-arrows-left-right" aria-hidden="true"></i>
+                  <h4 id="result-card-title">Natija</h4>
+                  <button class="result-copy" type="button" data-copy-result disabled><i class="ph ph-copy" aria-hidden="true"></i><span>Nusxa olish</span></button>
+                </div>
+                <textarea class="workbench-output" id="walkthrough-output" rows="2" readonly placeholder="Shifrlangan natija shu yerda ko‘rinadi" aria-live="polite"></textarea>
+                <p class="workbench-feedback" id="walkthrough-feedback" role="status" aria-live="polite">O‘quv demo: haqiqiy maxfiy ma’lumotlardan foydalanmang.</p>
+              </section>
+            </form>
+            <div class="workbench-bottom"><a class="walkthrough-link" href="./algorithmLibrary.html">Darslar kutubxonasi <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a><span>FAQAT O‘QUV UCHUN</span></div>
+          </div>
+        </div>
+      </section>
 
-    <section class="panel incidents-panel" id="incidents"><div class="section-heading"><div><p class="eyebrow">SO‘NGGI FAOLLIK</p><h2>Namunaviy hodisalar</h2></div><span class="demo-tag">DEMO MA’LUMOTLAR</span></div><div class="table-wrap"><table><thead><tr><th>HODISA</th><th>TAVSIF</th><th>MUHIMLIK</th><th>HOLAT</th><th>VAQT</th></tr></thead><tbody id="incident-list"><tr><td colspan="5" class="loading">Hodisalar yuklanmoqda...</td></tr></tbody></table></div></section>
-    <footer>CyberMatrix <span>•</span> Ta’lim va himoyaviy foydalanish uchun demo loyiha</footer>
-  </main>
-</body>
+      <section class="learning-stream" aria-labelledby="learning-stream-title">
+        <div class="learning-stream-inner">
+          <div class="stream-heading">
+            <div>
+              <p class="stream-label"><i class="ph ph-sparkle" aria-hidden="true"></i> SHIFRLAB / O‘QUV YO‘LI</p>
+              <h2 id="learning-stream-title">Keyingi qadamingiz</h2>
+            </div>
+            <p class="stream-intro">Nazariyadan amaliyotgacha — o‘zingizga mos yo‘nalishni tanlang.</p>
+          </div>
+          <div class="stream-track" role="group" aria-label="O‘quv resurslari">
+            <div class="stream-group">
+              <a class="stream-card stream-card-algorithms" href="./algorithmLibrary.html">
+                <span class="stream-card-top"><span class="stream-index">01</span><span class="stream-tag">15 TA DARS</span></span>
+                <span class="stream-card-main">
+                  <span class="stream-icon stream-blue"><i class="ph ph-books" aria-hidden="true"></i></span>
+                  <span class="stream-card-copy"><span class="stream-category">ALGORITM KUTUBXONASI</span><b>15 ta algoritm</b><small>Caesar’dan RSA’gacha, alohida darslar.</small></span>
+                  <span class="stream-card-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                </span>
+                <span class="stream-card-footer"><span>ASOSLARDAN BOSHLANG</span><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+              </a>
+              <a class="stream-card stream-card-lab" href="./algorithmInterface/aesGcm.html">
+                <span class="stream-card-top"><span class="stream-index">02</span><span class="stream-tag">WEB CRYPTO API</span></span>
+                <span class="stream-card-main">
+                  <span class="stream-icon stream-green"><i class="ph ph-lock-key" aria-hidden="true"></i></span>
+                  <span class="stream-card-copy"><span class="stream-category">AMALIY LABORATORIYA</span><b>AES-GCM sinovi</b><small>Shifrlashni brauzerning o‘zida sinang.</small></span>
+                  <span class="stream-card-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                </span>
+                <span class="stream-card-footer"><span>INTERAKTIV TAJRIBA</span><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+              </a>
+              <a class="stream-card stream-card-ctf" href="./ctfRoom.html">
+                <span class="stream-card-top"><span class="stream-index">03</span><span class="stream-tag">3 BOSQICH</span></span>
+                <span class="stream-card-main">
+                  <span class="stream-icon stream-coral"><i class="ph ph-flag-checkered" aria-hidden="true"></i></span>
+                  <span class="stream-card-copy"><span class="stream-category">CTF / BILIMNI SINASH</span><b>Shifrlarni yeching</b><small>Izlarni toping va flaglarni oching.</small></span>
+                  <span class="stream-card-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                </span>
+                <span class="stream-card-footer"><span>O‘ZINGIZNI SINAB KO‘RING</span><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+            <div class="stream-group" aria-hidden="true" inert>
+              <a class="stream-card stream-card-algorithms" href="./algorithmLibrary.html" tabindex="-1">
+                <span class="stream-card-top"><span class="stream-index">01</span><span class="stream-tag">15 TA DARS</span></span>
+                <span class="stream-card-main">
+                  <span class="stream-icon stream-blue"><i class="ph ph-books" aria-hidden="true"></i></span>
+                  <span class="stream-card-copy"><span class="stream-category">ALGORITM KUTUBXONASI</span><b>15 ta algoritm</b><small>Caesar’dan RSA’gacha, alohida darslar.</small></span>
+                  <span class="stream-card-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                </span>
+                <span class="stream-card-footer"><span>ASOSLARDAN BOSHLANG</span><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+              </a>
+              <a class="stream-card stream-card-lab" href="./algorithmInterface/aesGcm.html" tabindex="-1">
+                <span class="stream-card-top"><span class="stream-index">02</span><span class="stream-tag">WEB CRYPTO API</span></span>
+                <span class="stream-card-main">
+                  <span class="stream-icon stream-green"><i class="ph ph-lock-key" aria-hidden="true"></i></span>
+                  <span class="stream-card-copy"><span class="stream-category">AMALIY LABORATORIYA</span><b>AES-GCM sinovi</b><small>Shifrlashni brauzerning o‘zida sinang.</small></span>
+                  <span class="stream-card-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                </span>
+                <span class="stream-card-footer"><span>INTERAKTIV TAJRIBA</span><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+              </a>
+              <a class="stream-card stream-card-ctf" href="./ctfRoom.html" tabindex="-1">
+                <span class="stream-card-top"><span class="stream-index">03</span><span class="stream-tag">3 BOSQICH</span></span>
+                <span class="stream-card-main">
+                  <span class="stream-icon stream-coral"><i class="ph ph-flag-checkered" aria-hidden="true"></i></span>
+                  <span class="stream-card-copy"><span class="stream-category">CTF / BILIMNI SINASH</span><b>Shifrlarni yeching</b><small>Izlarni toping va flaglarni oching.</small></span>
+                  <span class="stream-card-arrow" aria-hidden="true"><i class="ph ph-arrow-up-right"></i></span>
+                </span>
+                <span class="stream-card-footer"><span>O‘ZINGIZNI SINAB KO‘RING</span><i class="ph ph-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-features wrap" aria-labelledby="features-heading">
+        <div class="home-section-heading">
+          <div><p class="home-section-kicker">BILIMDAN AMALIYOTGACHA</p><h2 id="features-heading">O‘rganing. Sinang. <span>Anglang.</span></h2></div>
+          <a class="home-all-link" href="./algorithmLibrary.html">Barcha darslar <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card" href="./algorithmLibrary.html#klassik-shifrlar">
+            <div class="feature-visual visual-cipher" aria-hidden="true"><span class="visual-orbit"></span><span class="visual-symbol">A<span>→</span>D</span></div>
+            <div class="feature-card-copy"><span class="feature-index">01 <i>· ASOSLAR</i></span><h3>Algoritmlar kutubxonasi</h3><p>Caesar’dan RSA’gacha — 15 algoritmning mantig‘i, cheklovi va namunasi.</p><span class="feature-link">DARSLARNI KO‘RISH <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></div>
+          </a>
+          <a class="feature-card feature-card-highlight" href="./algorithmInterface/aesGcm.html">
+            <div class="feature-visual visual-lab" aria-hidden="true"><span class="lab-window"><i></i><i></i><i></i><b>encrypt( )</b><em><i class="ph ph-check-circle"></i> secured</em></span><i class="ph ph-sparkle lab-spark" aria-hidden="true"></i></div>
+            <div class="feature-card-copy"><span class="feature-index">02 <i>· LABORATORIYA</i></span><h3>Interaktiv tajribalar</h3><p>Matn kiriting, kalitni tanlang va o‘zgarishni real vaqtda kuzating.</p><span class="feature-link">TAJRIBANI BOSHLASH <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></div>
+          </a>
+          <a class="feature-card" href="./ctfRoom.html">
+            <div class="feature-visual visual-ctf" aria-hidden="true"><span class="ctf-node ctf-node-a"><i class="ph ph-question"></i></span><span class="ctf-node ctf-node-b"><i class="ph ph-arrows-left-right"></i></span><span class="ctf-node ctf-node-c"><i class="ph ph-flag"></i></span><span class="ctf-path"></span></div>
+            <div class="feature-card-copy"><span class="feature-index">03 <i>· SINOV</i></span><h3>CTF challenge’lar</h3><p>Shifr ichidagi izlarni toping, mantiq bilan flag’larni oching.</p><span class="feature-link">CTF XONASIGA KIRISH <i class="ph ph-arrow-up-right" aria-hidden="true"></i></span></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="home-cta wrap" aria-labelledby="home-cta-title">
+        <div><p class="home-section-kicker">BIRINCHI QADAM SIZDAN</p><h2 id="home-cta-title">Har bir kuchli himoya<br />tushunishdan boshlanadi.</h2><p>O‘zingizga mos darsni tanlang — qolganini birga ochamiz.</p></div>
+        <a class="button button-primary" href="./algorithmLibrary.html">O‘rganishni boshlash <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap"><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i class="ph ph-shield-check brand-icon"></i></span><span>SHIFR<span class="brand-light">LAB</span></span></a><p>Bilim — eng yaxshi kalit.</p><span class="footer-note">O‘QUV LOYIHASI · 2026</span></footer>
+  </body>
 </html>

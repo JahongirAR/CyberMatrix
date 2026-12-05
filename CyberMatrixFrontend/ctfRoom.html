@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ShifrLab CTF xonasida Caesar, Vigenère va hex kodlashga oid xavfsiz o‘quv topishmoqlarini yeching." />
+    <meta name="theme-color" content="#f3f7fd" />
+    <title>CTF xona — ShifrLab</title>
+    <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/ph/shield-check.svg?color=%232459df" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('shifrlab-theme') === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <link rel="stylesheet" href="./src/styles/academyStyles.css" />
+    <script type="module" src="./src/app/academyApp.js"></script>
+  </head>
+  <body data-page="ctf">
+    <header class="site-header wrap">
+      <a class="brand" href="./index.html" aria-label="ShifrLab bosh sahifasi"><span class="brand-mark" aria-hidden="true"><i class="ph ph-shield-check brand-icon"></i></span><span>SHIFR<span class="brand-light">LAB</span></span></a>
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="./index.html">Bosh sahifa</a><a href="./algorithmLibrary.html">Akademiya</a><a aria-current="page" href="./ctfRoom.html">CTF xona</a>
+      </nav>
+      <a class="header-link" href="./algorithmLibrary.html">Darsga qaytish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="Ko‘rinish rejimi" aria-checked="false" title="Ko‘rinish rejimi: Kunduz">
+        <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"><i class="ph ph-sun theme-icon theme-icon-day"></i><i class="ph ph-moon theme-icon theme-icon-night"></i></span></span>
+        <span id="theme-label">Kunduz</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="ctf-hero wrap">
+        <div><p class="eyebrow"><span class="live-dot"></span> SHIFR LAB / CTF XONA <span class="eyebrow-index">LOCAL CHALLENGE</span></p><h1>Izni top.<br /><span class="accent-text">Javobni och.</span></h1><p class="hero-description">Uchta kichik kripto-topishmoq. Har birida shifrni aniqlang, matnni yeching va flagni qo‘lga kiriting.</p><a class="button button-primary" href="#challenges">Topishmoqlarga o‘tish <i class="ph ph-arrow-down" aria-hidden="true"></i></a></div>
+        <aside class="score-panel"><span class="score-label">SIZNING NATIJANGIZ</span><strong><span id="solved-count">0</span><small> / 3</small></strong><div class="score-track"><span id="score-progress"></span></div><span class="score-caption">YECHILGAN TOPISHMOQLAR</span><i class="ph ph-key score-stamp" aria-hidden="true"></i></aside>
+      </section>
+
+      <section class="challenge-section wrap" id="challenges">
+        <div class="section-heading"><div><p class="section-label">CTF / BOSHLANG‘ICH DARAJA</p><h2>Uchta iz. Bitta maqsad.</h2></div><p class="section-aside">Maslahatlarni oching.<br />O‘zingiz yechishga urinib ko‘ring.</p></div>
+        <div class="challenge-grid">
+          <article class="challenge-card" data-challenge>
+            <div class="challenge-top"><span class="challenge-number">01</span><span class="difficulty"><i class="ph ph-circle" aria-hidden="true"></i> BOSHLANG‘ICH</span></div><p class="challenge-type">CAESAR / ROTATION</p><h3>Uch qadam orqaga</h3><p class="challenge-description">Xabar alifboda 3 qadam oldinga surilgan. Asl matnni toping.</p><div class="cipher-box"><span>SHIFRLANGAN MATN</span><code>VDORP GXQBR</code></div>
+            <details class="hint-box"><summary>Maslahatni ochish</summary><p>Har bir harfni alifboda 3 qadam orqaga suring. Z dan keyin yana A ga qayting.</p></details>
+            <form class="answer-form" data-answer="salomdunyo" data-flag="FLAG{ROT_03}"><label class="field-label" for="answer-1">YECHIM</label><div class="answer-row"><input id="answer-1" type="text" autocomplete="off" placeholder="Javob matnini kiriting" /><button class="button button-primary" type="submit">Tekshirish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button></div><p class="challenge-feedback" aria-live="polite"></p></form>
+          </article>
+          <article class="challenge-card" data-challenge>
+            <div class="challenge-top"><span class="challenge-number">02</span><span class="difficulty"><i class="ph ph-circle" aria-hidden="true"></i> O‘RTA</span></div><p class="challenge-type">VIGENÈRE / KEYWORD</p><h3>Takrorlanuvchi kalit</h3><p class="challenge-description">Bu safar har bir harf boshqa siljishga ega. Kalit — oddiy o‘zbekcha so‘z.</p><div class="cipher-box"><span>SHIFRLANGAN MATN</span><code>IADPBBIY FTLAC</code></div>
+            <details class="hint-box"><summary>Maslahatni ochish</summary><p>Vigenère jadvalidan foydalaning. Kalit so‘z <b>KALIT</b>; javobda ikki so‘z bor.</p></details>
+            <form class="answer-form" data-answer="yashirinxabar" data-flag="FLAG{VIGENERE_KEY}"><label class="field-label" for="answer-2">YECHIM</label><div class="answer-row"><input id="answer-2" type="text" autocomplete="off" placeholder="Javob matnini kiriting" /><button class="button button-primary" type="submit">Tekshirish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button></div><p class="challenge-feedback" aria-live="polite"></p></form>
+          </article>
+          <article class="challenge-card" data-challenge>
+            <div class="challenge-top"><span class="challenge-number">03</span><span class="difficulty"><i class="ph ph-circle" aria-hidden="true"></i> O‘RTA</span></div><p class="challenge-type">HEX / KODLASH</p><h3>Bu shifr emas</h3><p class="challenge-description">O‘n oltilik ko‘rinishdagi baytlarni matnga aylantiring. Muhim farqni ham eslang.</p><div class="cipher-box"><span>HEX BAYTLAR</span><code>73 69 72 20 65 6d 61 73</code></div>
+            <details class="hint-box"><summary>Maslahatni ochish</summary><p>Har ikki hex raqam bitta belgining UTF-8 baytini ifodalaydi. Buni yechish uchun kalit kerak emas.</p></details>
+            <form class="answer-form" data-answer="siremas" data-flag="FLAG{ENCODING_NOT_ENCRYPTION}"><label class="field-label" for="answer-3">YECHIM</label><div class="answer-row"><input id="answer-3" type="text" autocomplete="off" placeholder="Javob matnini kiriting" /><button class="button button-primary" type="submit">Tekshirish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></button></div><p class="challenge-feedback" aria-live="polite"></p></form>
+          </article>
+        </div>
+      </section>
+
+      <section class="ctf-note wrap"><i class="ph ph-info note-icon" aria-hidden="true"></i><p><b>O‘quv maydoni.</b> Bu xonadagi barcha mashqlar sahifaning o‘zida ishlaydi; hech qanday server yoki tashqi tizimga ulanmaydi. Klassik shifrlar tarixiy tushuncha uchun — haqiqiy maxfiylik uchun zamonaviy, tekshirilgan kutubxona va protokollardan foydalaning.</p><a href="./algorithmLibrary.html">Darslarni ko‘rish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></section>
+    </main>
+    <footer class="site-footer wrap"><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i class="ph ph-shield-check brand-icon"></i></span><span>SHIFR<span class="brand-light">LAB</span></span></a><p>Bilim — eng yaxshi kalit.</p><span class="footer-note">O‘QUV LOYIHASI · 2026</span></footer>
+  </body>
+</html>
