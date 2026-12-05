@@ -1,50 +1,73 @@
 # CyberMatrix
 
-CyberMatrix — kiberxavfsizlikni o‘rganish va himoyaviy xavfsizlik holatini kuzatish uchun frontend va backend alohida ajratilgan starter loyiha. Tuzilishi [JWTLogin](https://github.com/JahongirAR/JWTLogin) dagi ikki qismli yondashuvga o‘xshaydi, lekin bu alohida loyiha va JWTLogin kodini ko‘chirmaydi.
+CyberMatrix — kriptografiya algoritmlarini interaktiv o‘rganish uchun frontend va unga mos o‘quv REST API’dan iborat loyiha. Frontend o‘zini **ShifrLab** deb ataydi: unda algoritmlar akademiyasi, brauzer ichidagi laboratoriyalar va uchta lokal CTF mashqi mavjud.
 
-## Tuzilishi
+## Loyihalar
 
-- `CyberMatrixFrontend/` — HTML, CSS va JavaScript asosidagi boshqaruv paneli.
-- `CyberMatrixBackend/` — Java 17 va Spring Boot REST API.
+- `CyberMatrixFrontend/` — Vite 8 va JavaScript asosidagi ko‘p sahifali ShifrLab interfeysi. 15 algoritm bo‘yicha darslar va interaktiv hisob-kitoblar, akademiya katalogi hamda CTF xonasi mavjud.
+- `CyberMatrixBackend/` — Java 17 va Spring Boot 3 REST API. Frontenddagi 15 algoritm katalogini va uchta CTF mashqini beradi hamda mashq javoblarini tekshiradi.
 
-Hozirgi demo panel o‘quv modullari, namunaviy xavfsizlik hodisalari va xavfsiz, lokal simulyatsiyani ko‘rsatadi. U haqiqiy tizimlarni skanerlamaydi yoki ularga ulanishga urinmaydi. Ma’lumotlar demo uchun backend xotirasida beriladi; hozircha ma’lumotlar bazasi yoki login talab qilinmaydi.
+AES-GCM va xesh amallari `Web Crypto API`, qolgan hisob-kitoblar frontend JavaScript kodi bilan brauzerda bajariladi. Frontendning mavjud sahifalari backendga hozircha so‘rov yubormaydi; backend API alohida foydalanish va keyingi integratsiya uchun mavjud. Loyiha haqiqiy tizimlarni skanerlamaydi yoki tashqi xavfsizlik vositalariga ulanmaydi.
 
 ## Talablar
 
-- Java 17+
-- Maven 3.6+
-- Python 3 (frontend uchun oddiy lokal server) yoki VS Code Live Server
+- Node.js versiyasi Vite 8 talablariga mos bo‘lishi kerak
+- Java 17 yoki undan yangi versiya
+- Maven 3.6 yoki undan yangi versiya
+
+## Frontendni ishga tushirish
+
+```bash
+cd CyberMatrixFrontend
+npm install
+npm run dev
+```
+
+Vite ko‘rsatgan manzilni oching (odatda `http://localhost:5173`). Algoritm laboratoriyalari va CTF sahifasi backend ishlamasa ham ishlaydi.
+
+Production build va algoritm testlari:
+
+```bash
+npm run build
+npm run test:algorithms
+```
 
 ## Backendni ishga tushirish
 
-Terminalda:
+Yangi terminalda repo ildizidan:
 
 ```bash
 cd CyberMatrixBackend
 mvn spring-boot:run
 ```
 
-API `http://localhost:8080` manzilida ishэлнэ.
+API `http://localhost:8080` manzilida ishga tushadi. Frontend Vite dev serverida ishlaganda CORS `localhost` va `127.0.0.1` uchun `5173` portiga ruxsat beradi; preview porti `4173` ham ruxsat etilgan.
 
-## Frontendni ishga tushirish
+## REST API
 
-Boshqa terminal oynasida:
+| Usul | Endpoint | Tavsif |
+| --- | --- | --- |
+| `GET` | `/api/health` | Backend holati. |
+| `GET` | `/api/algorithms` | Frontend bilan bir xil 15 algoritm metadata-si. |
+| `GET` | `/api/algorithm-groups` | Akademiya walkthrough’idagi to‘rtta guruh. |
+| `GET` | `/api/algorithms/{id}` | Bitta algoritm (`caesar`, `aes`, `rsa`, `ecc` va boshqalar). |
+| `GET` | `/api/challenges` | Uchta CTF mashqi; to‘g‘ri javob va flag kiritilmaydi. |
+| `GET` | `/api/challenges/{id}` | Bitta mashq va uning maslahati. |
+| `POST` | `/api/challenges/{id}/submissions` | Mashq javobini tekshiradi. JSON: `{"answer":"Salom dunyo"}`. |
 
-```bash
-cd CyberMatrixFrontend
-python -m http.server 3000
+Mashq ID’lari: `rot-03`, `vigenere-key`, `encoding-not-encryption`. To‘g‘ri javob `correct: true` va flagni, noto‘g‘ri javob esa `correct: false` qaytaradi. Noma’lum ID `404`, bo‘sh yoki 256 belgidan uzun javob `400` qaytaradi.
+
+## Xavfsizlik va ma’lumotlar
+
+- Hozircha baza, autentifikatsiya, foydalanuvchi profili yoki doimiy progress saqlash yo‘q; kontent backend xotirasida.
+- CTF mashqlari o‘quv uchun ochiq namunalar. Ularda javoblarni chetlab o‘tish mumkin; maxfiy imtihon yoki haqiqiy musobaqa uchun foydalanmang.
+- Caesar, Vigenère, Atbash, XOR, DES va kichik parametrli RSA/ElGamal/ECC namoyishlari xavfsiz shifrlash o‘rnini bosmaydi. AES-GCM brauzer demo’siga ham haqiqiy maxfiy matn yoki parol kiritmang.
+
+## Tuzilishi
+
+```text
+CyberMatrix/
+├── CyberMatrixFrontend/   # Vite frontend va brauzer-local algoritm laboratoriyalari
+├── CyberMatrixBackend/    # Spring Boot REST API
+└── README.md
 ```
-
-Brauzerda `http://localhost:3000` ni oching. Frontend API manzili `CyberMatrixFrontend/app.js` faylidagi `API_URL` qiymatida sozlanadi.
-
-## API
-
-- `GET /api/health` — backend holati.
-- `GET /api/dashboard` — demo ko‘rsatkichlari.
-- `GET /api/modules` — kiberxavfsizlik bo‘yicha o‘quv modullari.
-- `GET /api/incidents` — namunaviy, himoyaviy hodisalar.
-- `POST /api/simulation` — hech qanday tarmoqqa ulanmaydigan lokal demo natijasini qaytaradi.
-
-## Keyingi rivojlantirish
-
-Bu boshlang‘ich tuzilma: yangi backend funksiyalarini `CyberMatrixBackend/src/main/java/uz/cybermatrix/` ichida, frontend sahifalari va komponentlarini esa `CyberMatrixFrontend/` ichida qo‘shish mumkin. Haqiqiy foydalanuvchi ma’lumotlari, autentifikatsiya yoki tashqi tizimlar bilan integratsiya kerak bo‘lsa, ularni alohida talablar asosida xavfsiz loyihalash lozim.
