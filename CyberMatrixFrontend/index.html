@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="CyberMatrix — kiberxavfsizlikni o‘rganish va himoyaviy kuzatuv paneli.">
+  <title>CyberMatrix | Xavfsizlik paneli</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="CyberMatrix bosh sahifa"><span class="brand-mark">C</span><span>Cyber<span class="brand-light">Matrix</span></span></a>
+    <div class="workspace-label">ISH MAYDONI</div>
+    <nav aria-label="Asosiy menyu">
+      <a class="nav-link active" href="#overview"><span>▦</span> Umumiy ko‘rinish</a>
+      <a class="nav-link" href="#learning"><span>◈</span> O‘quv modullari</a>
+      <a class="nav-link" href="#incidents"><span>◎</span> Hodisalar</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span id="connection-label">API ulanmoqda...</span><span class="version">v0.1</span></div>
+  </aside>
+
+  <main class="main-content" id="overview">
+    <header class="topbar"><div><p class="eyebrow">HIMOYAVIY XAVFSIZLIK MARKAZI</p><h1>Umumiy ko‘rinish</h1></div><div class="user-chip"><span class="avatar">U</span><span>Foydalanuvchi</span></div></header>
+    <section class="welcome-card"><div><p class="eyebrow accent">CYBERMATRIX • XAVFSIZLIK PANELI</p><h2>Raqamli muhitni <span>himoyalang.</span></h2><p class="welcome-copy">Xavfsizlik bilimlarini oshiring va muhim ko‘rsatkichlarni bir joyda kuzating.</p><a class="button button-primary" href="#learning">O‘rganishni boshlash <span>→</span></a></div><div class="shield-art" aria-hidden="true"><div class="shield">✓</div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div></section>
+
+    <section class="metrics" aria-label="Xavfsizlik ko‘rsatkichlari">
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">XAVFSIZLIK BAHOSI</span><span class="metric-icon cyan">◈</span></div><div class="metric-value"><span id="security-score">—</span><small>/ 100</small></div><div class="metric-foot"><span class="positive">● Barqaror</span><span>Umumiy holat</span></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">O‘QUV MODULLARI</span><span class="metric-icon violet">▤</span></div><div class="metric-value"><span id="module-count">—</span><small> ta</small></div><div class="metric-foot"><span>●</span><span>Mavjud modullar</span></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">OCHIQ HODISALAR</span><span class="metric-icon green">◎</span></div><div class="metric-value"><span id="incident-count">—</span><small> ta</small></div><div class="metric-foot"><span class="positive">● Yaxshi</span><span>Ko‘rib chiqilishi kerak</span></div></article>
+      <article class="metric-card"><div class="metric-top"><span class="metric-label">TA’LIM JARAYONI</span><span class="metric-icon orange">↗</span></div><div class="metric-value"><span id="training-progress">—</span><small>%</small></div><div class="progress-track"><span id="progress-bar"></span></div></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel learning-panel" id="learning"><div class="section-heading"><div><p class="eyebrow">BILIM VA KO‘NIKMALAR</p><h2>O‘quv modullari</h2></div><span class="live-tag"><span class="status-dot"></span> O‘rganish uchun</span></div><div id="module-list" class="module-list"><div class="loading">Modullar yuklanmoqda...</div></div></div>
+      <div class="panel side-panel"><div class="section-heading"><div><p class="eyebrow">AMALIYOT</p><h2>Demo simulyatsiya</h2></div><span class="metric-icon cyan">⌁</span></div><p class="panel-copy">Xavfsizlik bo‘yicha namunaviy tavsiyalar oling. Bu demo hech qanday tarmoq yoki qurilmani tekshirmaydi.</p><button id="simulation-button" class="button button-outline" type="button">Simulyatsiyani ishga tushirish <span>→</span></button><div id="simulation-result" class="simulation-result" aria-live="polite"></div><div class="tip-box"><span class="tip-icon">✦</span><div><strong>Bugungi eslatma</strong><p>Har bir akkaunt uchun alohida, uzun parol ishlating va imkon bo‘lsa MFA’ni yoqing.</p></div></div></div>
+    </section>
+
+    <section class="panel incidents-panel" id="incidents"><div class="section-heading"><div><p class="eyebrow">SO‘NGGI FAOLLIK</p><h2>Namunaviy hodisalar</h2></div><span class="demo-tag">DEMO MA’LUMOTLAR</span></div><div class="table-wrap"><table><thead><tr><th>HODISA</th><th>TAVSIF</th><th>MUHIMLIK</th><th>HOLAT</th><th>VAQT</th></tr></thead><tbody id="incident-list"><tr><td colspan="5" class="loading">Hodisalar yuklanmoqda...</td></tr></tbody></table></div></section>
+    <footer>CyberMatrix <span>•</span> Ta’lim va himoyaviy foydalanish uchun demo loyiha</footer>
+  </main>
+</body>
+</html>

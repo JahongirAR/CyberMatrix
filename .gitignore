@@ -1,0 +1,14 @@
+# Build output
+**/target/
+**/build/
+**/out/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Local configuration and secrets
+.env
+*.pem
+*.key
