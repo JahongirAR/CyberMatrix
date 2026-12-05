@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Classic Crypto reposidagi 15 ta kriptografiya algoritmini alohida darslar va interaktiv laboratoriyada o‘rganing." />
+    <meta name="theme-color" content="#f3f7fd" />
+    <title>Akademiya — ShifrLab</title>
+    <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/ph/shield-check.svg?color=%232459df" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('shifrlab-theme') === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <link rel="stylesheet" href="./src/styles/academyStyles.css" />
+    <script type="module" src="./src/app/academyApp.js"></script>
+  </head>
+  <body data-page="academy">
+    <header class="site-header wrap">
+      <a class="brand" href="./index.html" aria-label="ShifrLab bosh sahifasi"><span class="brand-mark" aria-hidden="true"><i class="ph ph-shield-check brand-icon"></i></span><span>SHIFR<span class="brand-light">LAB</span></span></a>
+      <nav class="main-nav" aria-label="Asosiy navigatsiya">
+        <a href="./index.html">Bosh sahifa</a><a aria-current="page" href="./algorithmLibrary.html">Akademiya</a><a href="./ctfRoom.html">CTF xona</a>
+      </nav>
+      <a class="header-link" href="./ctfRoom.html">Mashqlarga o‘tish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="Ko‘rinish rejimi" aria-checked="false" title="Ko‘rinish rejimi: Kunduz">
+        <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"><i class="ph ph-sun theme-icon theme-icon-day"></i><i class="ph ph-moon theme-icon theme-icon-night"></i></span></span>
+        <span id="theme-label">Kunduz</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="page-hero wrap">
+        <div><p class="eyebrow"><span class="live-dot"></span> SHIFR LAB / AKADEMIYA</p><h1>Algoritmni bil.<br /><span class="accent-text">Chegarasini ham.</span></h1><p class="hero-description">Oddiy almashtirishlardan zamonaviy autentifikatsiyalangan shifrlashgacha — tushuncha, misol va sinab ko‘rish uchun laboratoriya.</p></div>
+        <div class="page-hero-stamp"><span>CLASSIC CRYPTO</span><strong>15</strong><span>ALGORITM</span><span class="stamp-line"></span><span>01 / 15</span></div>
+      </section>
+
+      <section class="lesson-section wrap" id="klassik-shifrlar">
+        <div class="section-heading"><div><p class="section-label">CLASSIC_CRYPTO / ALGORITMLAR</p><h2>Har bir algoritm — alohida dars.</h2></div><p class="section-aside">Python repo’dagi 15 algoritm<br />va ularning brauzer demo’lari.</p></div>
+        <div class="lesson-grid">
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / ALMASHTIRISH</span><span class="lesson-symbol">C₃</span></div><h3>Caesar shifri</h3><p>Harflar alifboda siljiydi; demo katta-kichik harf va tinish belgilarini saqlaydi.</p><a class="button button-primary" href="./algorithmInterface/caesar.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / KO‘P ALFAVITLI</span><span class="lesson-symbol">Vₖ</span></div><h3>Vigenère</h3><p>Kalit so‘z navbatma-navbat Caesar siljishlarini belgilaydi.</p><a class="button button-primary" href="./algorithmInterface/vigenere.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / TESKARI ALIFBO</span><span class="lesson-symbol">A↔Z</span></div><h3>Teskari alifbo (Atbash)</h3><p>A↔Z juftligi bilan kalitsiz almashtirish; shifrlash va ochish bir xil amal.</p><a class="button button-primary" href="./algorithmInterface/atbash.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / CHIZIQLI</span><span class="lesson-symbol">aP+b</span></div><h3>Affine shifri</h3><p>Mod 26 dagi chiziqli almashtirish va teskari ko‘paytuvchi.</p><a class="button button-primary" href="./algorithmInterface/affine.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / ALMASHTIRISH</span><span class="lesson-symbol">A→Q</span></div><h3>Bir alifboli almashtirish</h3><p>26 noyob belgili kalit alifbosi orqali shifrlash va qayta xaritalash.</p><a class="button button-primary" href="./algorithmInterface/monoalphabeticSubstitution.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / MATEMATIK</span><span class="lesson-symbol">K·P</span></div><h3>Hill (matritsali) shifri</h3><p>2×2–4×4 kalit matritsalari bilan blokli mod 26 amali.</p><a class="button button-primary" href="./algorithmInterface/hill.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / TRANSPOSITSIYA</span><span class="lesson-symbol">ZIG</span></div><h3>Temir panjara (Rail Fence)</h3><p>Matn qatorlarga zigzag yozilib, qatorlar bo‘yicha o‘qiladi.</p><a class="button button-primary" href="./algorithmInterface/railFenceCipher.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>KLASSIK / TRANSPOSITSIYA</span><span class="lesson-symbol">COL</span></div><h3>Ustunli transpozitsiya</h3><p>Matn jadvalga yozilib, kalit tartibida ustunlar bo‘yicha qayta tuziladi.</p><a class="button button-primary" href="./algorithmInterface/columnarTransposition.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>BIT AMALI / O‘QUV NAMUNASI</span><span class="lesson-symbol">⊕</span></div><h3>XOR shifri</h3><p>UTF-8 baytlar ustidagi XOR va Base64 ko‘rinishidagi natija.</p><a class="button button-primary" href="./algorithmInterface/xor.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>TARIXIY / FEISTEL</span><span class="lesson-symbol">16×F</span></div><h3>DES</h3><p>Standart jadval va S-box’lar bilan 16 raundli, bitta blokli demo.</p><a class="button button-primary" href="./algorithmInterface/des.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>ZAMONAVIY / SIMMETRIK</span><span class="lesson-symbol">AES</span></div><h3>AES-GCM</h3><p>Web Crypto API asosida shifrlash, tasodifiy IV va yaxlitlik tekshiruvi.</p><a class="button button-primary" href="./algorithmInterface/aesGcm.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>XESH / YAXLITLIK</span><span class="lesson-symbol">HASH</span></div><h3>SHA xesh funksiyalari</h3><p>SHA-1 va SHA-2 digestlari, matnni qayta tiklamaydigan bir yo‘nalishli amallar.</p><a class="button button-primary" href="./algorithmInterface/hashFunctions.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>OCHIQ KALITLI</span><span class="lesson-symbol">n=pq</span></div><h3>RSA</h3><p>Kichik tub sonlarda modul darajaga ko‘tarish va teskari amalni o‘rganing.</p><a class="button button-primary" href="./algorithmInterface/rsa.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>OCHIQ KALITLI</span><span class="lesson-symbol">gˣ</span></div><h3>ElGamal</h3><p>Kichik tub maydonda vaqtinchalik k bilan juft sonli shifrmatn hosil qiling.</p><a class="button button-primary" href="./algorithmInterface/elGamalCipher.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+          <article class="lesson-card"><div class="lesson-top"><span>ELLIPTIK EGRI CHIZIQ</span><span class="lesson-symbol">kP</span></div><h3>ECC nuqtalari</h3><p>Nuqta qo‘shish va Double-and-Add’ni kichik maydonda ko‘ring.</p><a class="button button-primary" href="./algorithmInterface/ellipticCurve.html">Alohida dars <span aria-hidden="true">↗</span></a></article>
+        </div>
+      </section>
+
+      <section class="next-step wrap"><div><p class="section-label">BILIMNI SINAB KO‘RING</p><h2>Nazariyani amaliyotga aylantiring.</h2></div><a class="button button-primary" href="./ctfRoom.html">CTF xonasiga o‘tish <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a></section>
+    </main>
+    <footer class="site-footer wrap"><a class="brand" href="./index.html"><span class="brand-mark" aria-hidden="true"><i class="ph ph-shield-check brand-icon"></i></span><span>SHIFR<span class="brand-light">LAB</span></span></a><p>Bilim — eng yaxshi kalit.</p><span class="footer-note">O‘QUV LOYIHASI · 2026</span></footer>
+  </body>
+</html>
